@@ -23,12 +23,12 @@
                 {
                     "type": "update",
                     "explain": "更新扫雷满屏模式按尺寸与雷数记录",
-                    "specify": "Minesweeper.js(Minesweeper.vue): 满屏按当前屏幕生成行列与雷数后使用full:行x列:雷数作为模式key 满屏按钮对具体尺寸模式保持选中 预览与开局与本地最佳均按该模式key记录 满屏预设缓存改为响应式数据使难度弹窗选中项与当前尺寸一致"
+                    "specify": "Minesweeper.js(Minesweeper.vue): 满屏按当前屏幕生成行列与雷数后使用full:行x列:雷数作为模式key 满屏按钮对具体尺寸模式保持选中 预览与开局与本地最佳均按该模式key记录 满屏预设缓存改为响应式数据使难度弹窗选中项与当前尺寸一致 EntertainmentConst.java: 新增MINESWEEPER_FULL_MODE_PATTERN并校验full:行x列:雷数模式 行列范围9至60 雷数需等于按格子数18%计算的固定公式结果 非法模式拒绝 旧裸full保留兼容"
                 },
                 {
                     "type": "update",
                     "explain": "更新扫雷总榜按玩家与难度各占一行",
-                    "specify": "Detail.js(zh_cn.js/en.js/ja.js/使用说明.md/开发说明.md): 榜单行解析full:行x列:雷数显示满屏与列乘行与雷数并兼容旧full记录 总榜说明改为每人每个难度各保留一条最短通关用时 同一玩家不同难度与满屏尺寸各占一行 使用说明与开发说明同步该口径"
+                    "specify": "Detail.js(zh_cn.js/en.js/ja.js/使用说明.md/开发说明.md): 榜单行解析full:行x列:雷数显示满屏与列乘行与雷数并兼容旧full记录 总榜说明改为每人每个难度各保留一条最短通关用时 同一玩家不同难度与满屏尺寸各占一行 使用说明与开发说明同步该口径 EntertainmentGamePlayServiceImpl.java(EntertainmentGameScoreMapper.java/EntertainmentGameScoreMapper.xml): 开局与提交按玩家与难度查询并更新当前难度最佳成绩 提交刷新最佳不删除其它难度记录 游客合并按游戏与难度分别比较 提交与合并同步该玩家该游戏全部难度行昵称 总榜与更好成绩统计按玩家与难度分区 我的排名取本人全部难度最佳 删除未使用的deleteByGameAndPlayerExceptId"
                 },
                 {
                     "type": "update",
@@ -91,6 +91,16 @@
                     "type": "update",
                     "explain": "更新游戏卡片预览与扫雷及2048图标",
                     "specify": "UpGamePreview.js(UpGamePreview.scss/UpMineIcon.vue/UpMerge2048Icon.vue/up-game-card.scss): 预览区改为320/142等比自适应并满幅展示 扫雷预览改为满幅灰白面板 2048预览改为10×4满幅数字方块棋盘 雪坡预览保持满幅 扫雷图标改为16×16像素雷旗 2048图标改为满幅金色2048方块并放大字样"
+                },
+                {
+                    "type": "update",
+                    "explain": "更新扫雷模式校验与单一总榜",
+                    "specify": "EntertainmentConst.java(EntertainmentGamePlayServiceImpl.java/EntertainmentGameScoreMapper.java/EntertainmentGameScoreMapper.xml): 扫雷模式支持easy与medium与hard与full与custom:行x列:雷数并校验宽高5至60与雷数上限 结算成绩按玩家每游戏只保留一条最佳 总榜与上榜人数与我的排名与更好成绩统计按玩家去重且不区分mode 提交刷新最佳时清理旧难度记录并同步mode 游客合并按单榜比较"
+                },
+                {
+                    "type": "update",
+                    "explain": "更新扫雷游戏默认描述",
+                    "specify": "EntertainmentConst.java: init扫雷描述改为基础与中级与专家与满屏与自定义难度"
                 }
             ]
         },
@@ -127,7 +137,7 @@
                 {
                     "type": "add",
                     "explain": "新增扫雷分难度独立总榜与会话提交",
-                    "specify": "EntertainmentGamePlayServiceImpl.java: 按mode区分对局与会话 用时越短排名越靠前 每难度保留最短用时"
+                    "specify": "EntertainmentGamePlayServiceImpl.java(EntertainmentGameSession.java/EntertainmentGameScore.java/EntertainmentGameScoreMapper.xml): 开始对局创建一次性会话令牌并计游玩次数 心跳与提交按已进行秒数校验距离与金币与后空翻上限 服务端重算分数 进度棋类会话最长2小时 总榜前50名与我的排名 会话提交后失效并限制每分钟创建对局次数"
                 },
                 {
                     "type": "add",
@@ -138,6 +148,16 @@
                     "type": "add",
                     "explain": "新增扫雷专属图标与纯游戏本体卡片预览",
                     "specify": "UpMineIcon.vue(UpGamePreview.vue/up-game-card.vue): 扫雷图标采用经典灰白块与深色地雷 游戏卡片预览移除本机最佳与模式角标只展示纯游戏本体"
+                },
+                {
+                    "type": "add",
+                    "explain": "新增扫雷游戏初始化与六档难度支持",
+                    "specify": "EntertainmentConst.java(EntertainmentGameDocServiceImpl.java/EntertainmentGameUpdateLogServiceImpl.java): 游戏初始化清单新增minesweeper 支持六档难度 自动播种玩法说明与开发说明与1.0.0版本日志"
+                },
+                {
+                    "type": "add",
+                    "explain": "新增游客身份与登录合并游客成绩",
+                    "specify": "EntertainmentGameController.java: 游客自动发放随机标识与令牌 游客成绩直接进入总榜 登录后按游戏比较游客与账号最高分保留较高分并移除游客榜条目"
                 }
             ]
         }

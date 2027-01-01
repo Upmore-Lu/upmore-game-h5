@@ -101,7 +101,7 @@
                 {
                     "type": "update",
                     "explain": "更新雪坡后空翻触发与计分节奏",
-                    "specify": "SnowSlopeAdventure.js(使用说明.md/开发说明.md): 后空翻起翻按住阈值0.1秒调整为0.06秒 翻转角速度13.2调整为15.0 每转满约324度即计入一次后空翻加分 落地站稳判定保持不变"
+                    "specify": "SnowSlopeAdventure.js(使用说明.md/开发说明.md): 后空翻起翻按住阈值0.1秒调整为0.06秒 翻转角速度13.2调整为15.0 每转满约324度即计入一次后空翻加分 落地站稳判定保持不变 EntertainmentConst.java: MAX_FLIPS_PER_SECOND调整为2.5 匹配前端15.0角速度与提前10%计分"
                 },
                 {
                     "type": "fix",
@@ -241,12 +241,12 @@
                 {
                     "type": "add",
                     "explain": "新增对局会话与心跳与服务端重算成绩与总榜",
-                    "specify": "EntertainmentGamePlayServiceImpl.java: 会话令牌与限流与速率校验与最高分保存"
+                    "specify": "EntertainmentGamePlayServiceImpl.java(EntertainmentGameSession.java/EntertainmentGameScore.java/EntertainmentGameScoreMapper.xml): 开始对局创建一次性会话令牌并计游玩次数 心跳与提交按已进行秒数校验距离与金币与后空翻上限 服务端重算分数 总榜前50名与我的排名 按模式隔离总榜与游客合并 会话提交后失效并限制每分钟创建对局次数"
                 },
                 {
                     "type": "add",
                     "explain": "新增游客身份与登录合并游客成绩",
-                    "specify": "EntertainmentGameController.java: 游客凭证与合并较高分并移除游客榜条目"
+                    "specify": "EntertainmentGameController.java: 游客自动发放随机标识与令牌 游客成绩直接进入总榜 登录后按游戏比较游客与账号最高分保留较高分并移除游客榜条目"
                 },
                 {
                     "type": "add",
@@ -257,6 +257,11 @@
                     "type": "add",
                     "explain": "新增雪坡大冒险专属图标与纯游戏本体卡片预览",
                     "specify": "UpSnowSlopeIcon.vue(UpGamePreview.vue/up-game-card.vue): 雪坡图标采用冰雪色调 游戏卡片预览移除本机最佳与模式角标只展示纯游戏本体 游戏卡片预览采用像素风雪坡场景且底部统计与版本悬浮样式与工具文档卡一致"
+                },
+                {
+                    "type": "add",
+                    "explain": "新增雪坡大冒险游戏初始化与文档版本日志播种",
+                    "specify": "EntertainmentConst.java(EntertainmentGameDocServiceImpl.java/EntertainmentGameUpdateLogServiceImpl.java): 游戏初始化清单新增snow_slope_adventure 自动播种玩法说明与开发说明与1.0.0版本日志"
                 }
             ]
         }

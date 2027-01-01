@@ -28,7 +28,7 @@
                 {
                     "type": "update",
                     "explain": "更新2048总榜按玩家与棋盘尺寸各占一行",
-                    "specify": "Detail.js(使用说明.md/开发说明.md): 榜单行展示对应棋盘尺寸 每人每种棋盘尺寸各保留一条最高分 同一玩家不同尺寸各占一行 我的排名取本人所有尺寸中的最高分 说明与开发说明同步该口径"
+                    "specify": "Detail.js(使用说明.md/开发说明.md): 榜单行展示对应棋盘尺寸 每人每种棋盘尺寸各保留一条最高分 同一玩家不同尺寸各占一行 我的排名取本人所有尺寸中的最高分 说明与开发说明同步该口径 EntertainmentGamePlayServiceImpl.java(EntertainmentGameScoreMapper.java/EntertainmentGameScoreMapper.xml): 开局与提交按玩家与棋盘尺寸查询并更新当前尺寸最佳成绩 提交刷新最佳不删除其它尺寸记录 游客合并按游戏与棋盘尺寸分别比较 提交与合并同步该玩家该游戏全部尺寸行昵称 总榜与更好成绩统计按玩家与棋盘尺寸分区 我的排名取本人全部尺寸最佳 删除未使用的deleteByGameAndPlayerExceptId"
                 },
                 {
                     "type": "update",
@@ -101,6 +101,16 @@
                     "type": "update",
                     "explain": "更新游戏卡片预览与扫雷及2048图标",
                     "specify": "UpGamePreview.js(UpGamePreview.scss/UpMineIcon.vue/UpMerge2048Icon.vue/up-game-card.scss): 预览区改为320/142等比自适应并满幅展示 扫雷预览改为满幅灰白面板 2048预览改为10×4满幅数字方块棋盘 雪坡预览保持满幅 扫雷图标改为16×16像素雷旗 2048图标改为满幅金色2048方块并放大字样"
+                },
+                {
+                    "type": "update",
+                    "explain": "更新2048模式校验与单一总榜",
+                    "specify": "EntertainmentConst.java(EntertainmentGamePlayServiceImpl.java/EntertainmentGameScoreMapper.java/EntertainmentGameScoreMapper.xml): 2048模式支持3至12数字尺寸并校验 结算成绩按玩家每游戏只保留一条最佳 总榜与上榜人数与我的排名与更好成绩统计按玩家去重且不区分mode 提交刷新最佳时清理旧尺寸记录并同步mode 游客合并按单榜比较"
+                },
+                {
+                    "type": "update",
+                    "explain": "更新2048游戏默认描述",
+                    "specify": "EntertainmentConst.java: 2048描述改为经典4×4与多档尺寸与自定义棋盘 并去除独立总榜表述"
                 }
             ]
         },
@@ -132,7 +142,7 @@
                 {
                     "type": "add",
                     "explain": "新增2048分尺寸独立总榜与会话提交",
-                    "specify": "EntertainmentGamePlayServiceImpl.java: 按mode区分对局与成绩 最高分排序 每尺寸保留每人最高分"
+                    "specify": "EntertainmentGamePlayServiceImpl.java(EntertainmentGameSession.java/EntertainmentGameScore.java/EntertainmentGameScoreMapper.xml): 开始对局创建一次性会话令牌并计游玩次数 心跳与提交按已进行秒数校验距离与金币与后空翻上限 服务端重算分数 进度棋类会话最长2小时 总榜前50名与我的排名 会话提交后失效并限制每分钟创建对局次数"
                 },
                 {
                     "type": "add",
@@ -143,6 +153,16 @@
                     "type": "add",
                     "explain": "新增2048专属图标与纯游戏本体卡片预览",
                     "specify": "UpMerge2048Icon.vue(UpGamePreview.vue/up-game-card.vue): 2048图标采用琥珀字样直接占满 游戏卡片预览移除本机最佳与模式角标只展示纯游戏本体"
+                },
+                {
+                    "type": "add",
+                    "explain": "新增2048游戏初始化与六档棋盘尺寸支持",
+                    "specify": "EntertainmentConst.java(EntertainmentGameDocServiceImpl.java/EntertainmentGameUpdateLogServiceImpl.java): 游戏初始化清单新增game_2048 支持六档棋盘尺寸 自动播种玩法说明与开发说明与1.0.0版本日志"
+                },
+                {
+                    "type": "add",
+                    "explain": "新增游客身份与登录合并游客成绩",
+                    "specify": "EntertainmentGameController.java: 游客自动发放随机标识与令牌 游客成绩直接进入总榜 登录后按游戏比较游客与账号最高分保留较高分并移除游客榜条目"
                 }
             ]
         }
