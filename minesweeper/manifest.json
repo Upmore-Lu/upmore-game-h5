@@ -1,0 +1,28 @@
+{
+    "schemaVersion": 1,
+    "gameKey": "minesweeper",
+    "name": "扫雷",
+    "version": "1.0.5",
+    "entry": "index.html",
+    "description": "经典扫雷：支持基础、中级、专家、满屏与自定义棋盘，插旗标记与分难度榜单，用时越短排名越高。",
+    "category": "puzzle",
+    "tags": ["扫雷", "益智", "经典"],
+    "icon": "assets/icon.png",
+    "previews": {
+        "card": "assets/preview-card.png",
+        "detail": "assets/preview-detail.png",
+        "mobile": "assets/preview-mobile.png",
+        "screenshots": []
+    },
+    "leaderboards": [
+        { "key": "easy", "title": "基础 9×9", "sort": "asc" },
+        { "key": "medium", "title": "中级 16×16", "sort": "asc" },
+        { "key": "hard", "title": "专家 16×30", "sort": "asc" },
+        { "key": "full", "title": "满屏", "sort": "asc" },
+        { "key": "custom", "title": "自定义", "sort": "asc" }
+    ],
+    "docs": {
+        "usage": "使用说明.md",
+        "development": "开发说明.md"
+    }
+}

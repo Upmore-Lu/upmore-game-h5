@@ -1,0 +1,36 @@
+{
+    "version_explain_list": [
+        {
+            "version": "1.0.1",
+            "update_time_string": "2027-01-01 15:34:33",
+            "explain_list": [
+                {
+                    "type": "update",
+                    "explain": "更新独立开源版外壳铺满视口与平台嵌入避让",
+                    "specify": "App.scss(main.js/SnakeGame.scss): 独立外壳去掉居中卡片外框与外边距并铺满视口 全局滚动条统一为深色细样式 嵌入平台iframe时标记is-embedded为平台右上角悬浮按钮预留工具栏空间 棋盘尺寸受视口高度约束且棋盘舞台撑满剩余高度 宿主固定窗口内完整显示不再出现滚动条"
+                },
+                {
+                    "type": "update",
+                    "explain": "更新独立包接入平台宿主状态与成绩上报兼容",
+                    "specify": "bridge.js(App.vue): 新增report_state上报开始与游玩与结束状态 宿主嵌入时接收当前激活状态变化自动暂停与恢复 开局上报started计入游玩次数 成绩查询与上报沿用原内置成绩表与总榜"
+                }
+            ]
+        },
+        {
+            "version": "1.0.0",
+            "update_time_string": "2026-12-31 02:08:21",
+            "explain_list": [
+                {
+                    "type": "add",
+                    "explain": "新增贪吃蛇游戏",
+                    "specify": "SnakeGame.vue(SnakeGame.js/SnakeGame.scss/UpSnakeIcon.vue/UpSnakeIcon.js/UpSnakeIcon.scss/UpGamePreview.js/UpGameCard.js/up-game-card.scss/Entertainment.js/Entertainment.vue/Entertainment.scss/PageTabs.js/PageTabs.vue/PageTabs.scss/Detail.js/Detail.vue/Detail.scss/Home.js/Home.vue/_settings.scss/UpmoreGameSettingsUtil.js/zh_cn.js/en.js/ja.js/使用说明.md/开发说明.md): 新增 28×28 固定棋盘贪吃蛇 支持悠闲与经典与极速三档速度 普通果实加 10 分且每吃 4 个普通果实后下一个为金色果实加 30 分 撞墙或咬到自己结束并自动提交成绩 桌面支持方向键与 WASD 与空格暂停 手机只在棋盘区域滑动控制不显示方向键 四种视觉风格霓虹深空与薄荷晨光与像素街机与极简纸感仅作用于游戏棋盘区域 游戏设置页仅提供视觉风格切换 支持会话心跳与游客成绩与本地最高分与总榜与卡片预览与图标接入"
+                },
+                {
+                    "type": "add",
+                    "explain": "新增贪吃蛇服务端模式与得分校验",
+                    "specify": "EntertainmentConst.java(EntertainmentGameDocServiceImpl.java/EntertainmentGameUpdateLogServiceImpl.java/sync_data.py): 注册贪吃蛇游戏初始化项与三档速度模式校验 允许客户端上报得分并按宽松上限校验 启动时自动播种玩法说明与开发说明与版本日志 数据同步脚本支持贪吃蛇目录映射"
+                }
+            ]
+        }
+    ]
+}

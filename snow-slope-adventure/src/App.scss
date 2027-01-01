@@ -1,0 +1,310 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    background: #07090d;
+    color: #f3f6fb;
+    font-family: Inter, "SF Pro Display", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+* {
+    box-sizing: border-box;
+}
+button, input {
+    font-family: inherit;
+}
+// 全局深色滚动条 与站点滚动条视觉统一
+* {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(141, 152, 170, .42) transparent;
+}
+*::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+*::-webkit-scrollbar-track {
+    background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(141, 152, 170, .38);
+}
+*::-webkit-scrollbar-thumb:hover {
+    background: rgba(141, 152, 170, .62);
+}
+
+// 独立游戏外壳 铺满视口 不再套卡片外框 嵌入平台 iframe 时如电影画面般无边距
+.game-app {
+    --bg: #07090d;
+    --surface-2: #131a24;
+    --surface-solid: #11161f;
+    --text: #f3f6fb;
+    --text-soft: #cbd5e3;
+    --text-muted: #8d98aa;
+    --line-rgb: 255, 255, 255;
+    --amber: #ffc439;
+    --amber-rgb: 255, 196, 57;
+    --accent: #4fe0c4;
+    --accent-rgb: 79, 224, 196;
+    --blue: #79a8ff;
+    --blue-rgb: 121, 168, 255;
+    --danger: #ff6b6b;
+    --danger-rgb: 255, 107, 107;
+    --cyan: #4fd6c8;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    display: block;
+    padding: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse 80% 55% at 50% 0%, rgba(79, 224, 196, .08), transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 100%, rgba(255, 196, 57, .05), transparent 60%),
+        #07090d;
+    color: var(--text);
+}
+.game-shell {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+// 雪坡舞台铺满视口 无外边距与卡片边框
+.game-app.is-snow-slope .game-shell .snow-game {
+    width: 100%;
+    height: 100%;
+}
+.game-app.is-snow-slope .game-shell .snow-game .snow-stage {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    min-height: 0;
+    aspect-ratio: auto;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+@media (max-width: 640px) {
+    .game-app {
+        padding: 0;
+    }
+    .game-shell {
+        padding: 0;
+        border-radius: 0;
+    }
+    .game-app.is-snow-slope .game-shell .snow-game .snow-stage {
+        min-height: 0;
+        max-height: none;
+        border-radius: 0;
+    }
+}
+// 平台 iframe 嵌入时 右上角平台悬浮按钮避让
+html.is-embedded .game-app.is-snow-slope .snow-top-actions {
+    top: 52px;
+    right: 10px;
+}
+
+// 游戏内独立设置面板
+.game-settings-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(3, 6, 10, .68);
+    backdrop-filter: blur(6px);
+}
+.game-settings-card {
+    width: min(460px, 100%);
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    padding: 20px 22px;
+    border: 1px solid rgba(184, 226, 242, .14);
+    border-radius: 18px;
+    background: #0d141d;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .5);
+}
+.game-settings-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    h3 {
+        margin: 0;
+        font-size: 17px;
+        color: var(--text);
+    }
+    p {
+        margin: 6px 0 0;
+        font-size: 12.5px;
+        line-height: 1.6;
+        color: var(--text-muted);
+    }
+}
+.game-settings-close {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid rgba(var(--line-rgb), .12);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, .03);
+    color: var(--text-soft);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    transition: border-color .16s, color .16s;
+    &:hover {
+        border-color: rgba(var(--accent-rgb), .45);
+        color: var(--accent);
+    }
+}
+.game-settings-label {
+    margin: 14px 0 6px;
+    font-size: 12px;
+    font-weight: 650;
+    color: var(--text-muted);
+    letter-spacing: .3px;
+}
+.game-settings-group {
+    overflow: hidden;
+    border: 1px solid rgba(var(--line-rgb), .08);
+    border-radius: 12px;
+    background: var(--surface-2);
+}
+.game-settings-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 13px;
+    & + .game-settings-row {
+        border-top: 1px solid rgba(var(--line-rgb), .07);
+    }
+}
+.game-settings-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    strong {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text);
+    }
+    small {
+        font-size: 12px;
+        line-height: 1.5;
+        color: var(--text-muted);
+    }
+}
+.game-settings-switch {
+    position: relative;
+    flex: none;
+    width: 42px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid rgba(var(--line-rgb), .14);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .05);
+    cursor: pointer;
+    transition: background .16s, border-color .16s;
+    i {
+        position: absolute;
+        top: 50%;
+        left: 3px;
+        width: 18px;
+        height: 18px;
+        margin-top: -9px;
+        border-radius: 50%;
+        background: #cbd5e3;
+        transition: transform .16s, background .16s;
+    }
+    &.is-on {
+        border-color: rgba(var(--accent-rgb), .5);
+        background: rgba(var(--accent-rgb), .28);
+        i {
+            transform: translateX(18px);
+            background: var(--accent);
+        }
+    }
+    &:disabled {
+        opacity: .45;
+        cursor: default;
+    }
+}
+.game-settings-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+}
+.game-settings-done {
+    min-height: 36px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #4fe0c4, #2ec9ae);
+    color: #06201c;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    &:hover {
+        filter: brightness(1.05);
+    }
+}
+
+// 独立运行轻量提示条
+.game-toast-container {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 4000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+.game-toast {
+    max-width: min(420px, 86vw);
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: #edf1f6;
+    color: #1f2937;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    box-shadow: 0 14px 36px rgba(15, 23, 42, .24), 0 2px 8px rgba(15, 23, 42, .12);
+    &.is-error {
+        color: #c03546;
+    }
+    &.is-warning {
+        color: #a15c00;
+    }
+    &.is-success {
+        color: #0f766e;
+    }
+    &.is-info {
+        color: #2f5fc4;
+    }
+}
+
+// 雪坡大冒险弹窗过渡与背景模糊关闭类名生效规则
+html.upmore-game-snow-overlay-off .snow-game .snow-overlay,
+html.upmore-game-snow-overlay-off .snow-game .snow-overlay * {
+    animation: none !important;
+    transition: none !important;
+}
+html.upmore-game-snow-overlay-off .snow-game .snow-overlay {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}

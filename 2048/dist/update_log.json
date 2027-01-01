@@ -1,0 +1,150 @@
+{
+    "version_explain_list": [
+        {
+            "version": "1.0.5",
+            "update_time_string": "2027-01-01 15:30:45",
+            "explain_list": [
+                {
+                    "type": "update",
+                    "explain": "更新独立开源版外壳铺满视口与平台嵌入避让",
+                    "specify": "App.scss(main.js): 独立外壳去掉居中卡片外框与外边距并铺满视口 全局滚动条统一为深色细样式 嵌入平台iframe时标记is-embedded为平台右上角悬浮按钮预留工具栏空间"
+                },
+                {
+                    "type": "update",
+                    "explain": "更新独立包接入平台宿主状态与成绩上报兼容",
+                    "specify": "bridge.js(App.vue): 新增report_state上报开始与游玩与结束状态 宿主嵌入时接收当前激活状态变化自动暂停与恢复 开局上报started计入游玩次数 成绩查询与上报沿用原内置成绩表与总榜"
+                }
+            ]
+        },
+        {
+            "version": "1.0.4",
+            "update_time_string": "2026-12-30 02:12:29",
+            "explain_list": [
+                {
+                    "type": "update",
+                    "explain": "更新2048达到2048后不限制最高数字",
+                    "specify": "Game2048.js(Game2048.scss/zh_cn.js/en.js/ja.js/使用说明.md/开发说明.md): 2048仅首次达成里程碑弹窗一次 超过2048的方块统一使用vsuper样式 合并与得分与服务端校验均无固定上限 支持继续合成4096与8192及更高 三语文案明确不设上限 说明文档同步"
+                },
+                {
+                    "type": "update",
+                    "explain": "更新2048总榜按玩家与棋盘尺寸各占一行",
+                    "specify": "Detail.js(使用说明.md/开发说明.md): 榜单行展示对应棋盘尺寸 每人每种棋盘尺寸各保留一条最高分 同一玩家不同尺寸各占一行 我的排名取本人所有尺寸中的最高分 说明与开发说明同步该口径"
+                },
+                {
+                    "type": "update",
+                    "explain": "更新2048设置抽屉展开暂停输入",
+                    "specify": "Game2048.js(Game2048.vue): 监听全站设置抽屉展开关闭事件 抽屉打开时暂停键盘与触摸与移动输入并清理触摸起点 继续游戏与重新开始流程保持一致"
+                },
+                {
+                    "type": "fix",
+                    "explain": "修复2048继续挑战时无路可走未结算",
+                    "specify": "Game2048.js(Game2048.vue): 继续游戏与关闭胜利弹窗统一走continue_after_win 补g_can_move检查 无路可走直接置失败状态并弹出失败弹窗与提交成绩"
+                },
+                {
+                    "type": "fix",
+                    "explain": "修复2048动画结算弹窗覆盖尺寸弹窗",
+                    "specify": "Game2048.js: 移动动画结束显示结算弹窗时若已打开尺寸设置弹窗改为pending_result延后 关闭尺寸弹窗或继续游戏后再补弹 失败结算与成绩提交仍在动画结束时立即执行"
+                },
+                {
+                    "type": "fix",
+                    "explain": "修复2048多指触摸误触发与后台心跳中断",
+                    "specify": "Game2048.js: 触摸滑动按identifier绑定起始手指并忽略其它手指抬起 监听touchcancel清理起点 设置抽屉展开时暂停键盘与触摸与移动输入并清理起点 心跳去掉组件失活判断 标签切走或后台仍继续保活 对局结束且非提交中时停止心跳"
+                },
+                {
+                    "type": "fix",
+                    "explain": "修复2048棋盘容器缩放后方块未重排",
+                    "specify": "Game2048.js(Game2048.vue): 棋盘外层容器新增ResizeObserver并用requestAnimationFrame合并重排 保留window resize处理 卸载时断开观察并取消帧回调 自定义尺寸输入为空时卡片显示横线占位"
+                },
+                {
+                    "type": "fix",
+                    "explain": "修复2048提交成绩模式在切换尺寸后错位",
+                    "specify": "Game2048.js: 提交请求发出前记录当前棋盘尺寸作为提交模式 响应写回对应尺寸本地最佳与提交事件均使用该模式"
+                },
+                {
+                    "type": "fix",
+                    "explain": "修复手机切后台返回后偶发无声",
+                    "specify": "UpmoreGameSoundUtil.js(Game2048.js): 切后台或恢复超时后标记待重建 返回后首次真实手势重建音频上下文并同步恢复 单次恢复等待上限600毫秒 手势恢复间隔180毫秒 statechange切回running时补播暂存音效"
+                }
+            ]
+        },
+        {
+            "version": "1.0.3",
+            "update_time_string": "2026-12-29 17:52:46",
+            "explain_list": [
+                {
+                    "type": "update",
+                    "explain": "更新2048方块动效子项与游戏设置入口",
+                    "specify": "Game2048.vue(Game2048.js/Game2048.scss/使用说明.md): 方块滑动与生成合并高亮改由游戏独立设置子项控制 游戏内新增设置按钮打开全站设置抽屉并直达2048设置页 游玩状态通知全站背景光轨暂停恢复"
+                }
+            ]
+        },
+        {
+            "version": "1.0.2",
+            "update_time_string": "2026-12-29 14:33:16",
+            "explain_list": [
+                {
+                    "type": "fix",
+                    "explain": "修复手机切后台回来游戏无声",
+                    "specify": "UpmoreGameSoundUtil.js(Game2048.js): 音频上下文兼容suspended与interrupted与closed状态恢复与重建 恢复完成前暂存音效并在running后补播 新增visibilitychange与pageshow与focus与pointerdown与keydown与touchend恢复监听"
+                },
+                {
+                    "type": "update",
+                    "explain": "更新棋盘尺寸预设并新增自定义尺寸",
+                    "specify": "Game2048.js(Game2048.vue/Game2048.scss/zh_cn.js/en.js/ja.js): 预设精简为4×4与5×5与8×8并新增3×3至12×12自定义尺寸输入与校验 9至12尺寸方块字号适配 三语文案同步"
+                },
+                {
+                    "type": "update",
+                    "explain": "更新总榜为单一总榜与说明文档",
+                    "specify": "Detail.js(使用说明.md/开发说明.md/基础信息.md): 总榜改为不分棋盘尺寸每玩家保留最高分 榜单行展示对应棋盘尺寸 说明与开发说明同步新尺寸预设自定义尺寸与单榜口径"
+                },
+                {
+                    "type": "update",
+                    "explain": "更新游戏卡片预览与扫雷及2048图标",
+                    "specify": "UpGamePreview.js(UpGamePreview.scss/UpMineIcon.vue/UpMerge2048Icon.vue/up-game-card.scss): 预览区改为320/142等比自适应并满幅展示 扫雷预览改为满幅灰白面板 2048预览改为10×4满幅数字方块棋盘 雪坡预览保持满幅 扫雷图标改为16×16像素雷旗 2048图标改为满幅金色2048方块并放大字样"
+                }
+            ]
+        },
+        {
+            "version": "1.0.1",
+            "update_time_string": "2026-12-29 12:10:59",
+            "explain_list": [
+                {
+                    "type": "add",
+                    "explain": "新增音效与音效开关按钮",
+                    "specify": "Game2048.vue(Game2048.js/Game2048.scss/UpmoreGameSoundUtil.js): 重新开始按钮旁新增音效开关按钮并共用静音偏好 移动合并达成失败播放合成音效且合并音效按合并数值升调 触屏与按键手势内恢复音频上下文"
+                }
+            ]
+        },
+        {
+            "version": "1.0.0",
+            "update_time_string": "2026-12-29 02:23:53",
+            "explain_list": [
+                {
+                    "type": "add",
+                    "explain": "新增2048六档棋盘尺寸与数字合并玩法",
+                    "specify": "Game2048.js: 3×3至8×8共六档尺寸 方向键与WASD与触屏滑动 合并得分与最高分记录"
+                },
+                {
+                    "type": "add",
+                    "explain": "新增方块滑动与合并高亮与新块原地生长动画",
+                    "specify": "Game2048.scss: 140ms位移动画 合并提亮描边淡出 新块目标格中心从0放大生成 支持动画设置关闭"
+                },
+                {
+                    "type": "add",
+                    "explain": "新增2048分尺寸独立总榜与会话提交",
+                    "specify": "EntertainmentGamePlayServiceImpl.java: 按mode区分对局与成绩 最高分排序 每尺寸保留每人最高分"
+                },
+                {
+                    "type": "add",
+                    "explain": "新增2048玩法说明与开发说明与版本日志",
+                    "specify": "使用说明.md: 六档棋盘规则与操作方式与总榜口径 开发说明.md: 外部开发者教程口径与合并动画要点"
+                },
+                {
+                    "type": "add",
+                    "explain": "新增2048专属图标与纯游戏本体卡片预览",
+                    "specify": "UpMerge2048Icon.vue(UpGamePreview.vue/up-game-card.vue): 2048图标采用琥珀字样直接占满 游戏卡片预览移除本机最佳与模式角标只展示纯游戏本体"
+                }
+            ]
+        }
+    ]
+}

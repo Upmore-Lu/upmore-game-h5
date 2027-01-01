@@ -1,0 +1,717 @@
+// 雪坡大冒险游戏组件样式 游戏画面使用独立夜间雪坡视觉
+.snow-game {
+    position: relative;
+    width: 100%;
+
+    // 原生全屏或全屏类时铺满视口
+    &:fullscreen,
+    &.is-fullscreen {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        background: #071220;
+
+        .snow-stage {
+            width: 100%;
+            height: 100%;
+            max-height: none;
+            aspect-ratio: auto;
+            border: 0;
+            border-radius: 0;
+        }
+    }
+}
+
+// 游戏舞台容器
+.snow-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    max-height: 62vh;
+    min-height: 320px;
+    overflow: hidden;
+    border: 1px solid rgba(134, 221, 255, .16);
+    border-radius: 18px;
+    background: #071220;
+    box-shadow: 0 22px 55px rgba(0, 0, 0, .34);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-user-drag: none;
+    -webkit-tap-highlight-color: transparent;
+
+    // 舞台内全部元素禁止长按选中与系统菜单 防止长按翻滚触发 iOS 放大镜
+    * {
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+        -webkit-user-drag: none;
+    }
+
+    // 非游玩态(开始/暂停/结算遮罩)允许纵向滑动 避免卡片内容无法滚动
+    &.has-overlay {
+        touch-action: pan-y;
+    }
+}
+
+// 游戏画布
+.snow-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+// 顶部 HUD 数据条
+.snow-hud {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 150px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    pointer-events: none;
+
+    .hud-item {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 5px;
+        padding: 5px 9px;
+        border: 1px solid rgba(184, 226, 242, .14);
+        border-radius: 9px;
+        background: rgba(7, 17, 28, .84);
+        color: #cfe9f7;
+        font-size: 10px;
+        line-height: 1.2;
+        white-space: nowrap;
+
+        span {
+            opacity: .78;
+        }
+
+        strong {
+            display: inline-block;
+            min-width: 4ch;
+            color: #f4fbff;
+            font-family: Consolas, monospace;
+            font-size: 13px;
+            font-variant-numeric: tabular-nums;
+            text-align: right;
+        }
+
+        &.is-score strong { color: #4fe0c4; }
+        &.is-coin strong { color: #ffd166; }
+        &.is-best strong { color: #ffe6a3; }
+    }
+}
+
+// 生效道具状态 chips 放左下角 不遮挡 HUD 与危险条 遮罩层级高于它
+.snow-buffs {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    pointer-events: none;
+
+    .snow-buff {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 9px;
+        border: 1px solid rgba(134, 221, 255, .32);
+        border-radius: 999px;
+        background: rgba(7, 17, 28, .82);
+        color: #dff6ff;
+        font-size: 11px;
+        line-height: 1.2;
+        font-weight: 600;
+        white-space: nowrap;
+
+        &.is-shield {
+            gap: 7px;
+            padding-right: 10px;
+            border-color: rgba(79, 224, 196, .55);
+            color: #9ff5e5;
+        }
+        &.is-shield .snow-buff-bar i {
+            background: linear-gradient(90deg, #36b9a4, #9ff5e5);
+        }
+        &.is-magnet {
+            gap: 7px;
+            padding-right: 10px;
+            border-color: rgba(134, 221, 255, .55);
+            color: #bfeeff;
+        }
+
+        .snow-buff-name { line-height: 1.2; }
+
+        .snow-buff-bar {
+            position: relative;
+            display: inline-block;
+            width: 46px;
+            height: 6px;
+            overflow: hidden;
+            border-radius: 999px;
+            background: rgba(134, 221, 255, .18);
+            box-shadow: inset 0 0 0 1px rgba(134, 221, 255, .16);
+
+            i {
+                display: block;
+                width: 100%;
+                height: 100%;
+                border-radius: inherit;
+                background: linear-gradient(90deg, #54d9f2, #ffd166);
+                transform: scaleX(1);
+                transform-origin: left center;
+                transition: transform .12s linear;
+                will-change: transform;
+            }
+        }
+    }
+}
+
+// 右上角控制区
+.snow-top-actions {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    z-index: 3;
+}
+
+// 危险提示条 独立居中展示 不遮挡 HUD 与右上角按钮
+.snow-danger {
+    position: absolute;
+    top: 54px;
+    left: 50%;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border: 1px solid rgba(255, 107, 107, .72);
+    border-radius: 999px;
+    background: rgba(112, 18, 24, .92);
+    color: #ffe3e3;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    line-height: 1.2;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translate(-50%, -6px);
+    transition: opacity .2s ease, transform .2s ease;
+    pointer-events: none;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .38);
+
+    svg {
+        flex: none;
+        width: 15px;
+        height: 15px;
+        color: #ffb3b3;
+    }
+
+    &.is-on {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+// 右上角图标按钮
+.snow-icon-btn {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid rgba(184, 226, 242, .18);
+    border-radius: 10px;
+    background: rgba(7, 17, 28, .7);
+    color: #dff5ff;
+    cursor: pointer;
+    transition: border-color .16s ease, background .16s ease, color .16s ease;
+
+    svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    &:hover,
+    &:focus-visible {
+        border-color: rgba(79, 224, 196, .55);
+        background: rgba(11, 30, 44, .9);
+        color: #4fe0c4;
+        outline: none;
+    }
+}
+
+// 开始/暂停/结算遮罩
+.snow-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: radial-gradient(ellipse at 50% 35%, rgba(7, 17, 28, .64), rgba(4, 10, 18, .88));
+    touch-action: pan-y;
+}
+
+// 遮罩内卡片
+.overlay-card {
+    width: min(460px, 100%);
+    max-height: 100%;
+    padding: 22px 24px;
+    overflow-y: auto;
+    touch-action: pan-y;
+    border: 1px solid rgba(184, 226, 242, .16);
+    border-radius: 18px;
+    background: rgba(9, 21, 34, .86);
+    color: #eaf7ff;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .4);
+
+    // 结算卡片 内容区滚动 操作区固定底部 手机也能直接看到再来一局
+    &.is-result-card {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        touch-action: pan-y;
+
+        .overlay-result-scroll {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-y;
+        }
+
+        .overlay-actions {
+            position: relative;
+            flex: none;
+            padding-top: 8px;
+            margin-top: 0;
+
+            &::before {
+                content: '';
+                position: absolute;
+                left: -24px;
+                right: -24px;
+                top: -10px;
+                height: 10px;
+                background: linear-gradient(to bottom, rgba(9, 21, 34, 0), rgba(9, 21, 34, .92));
+                pointer-events: none;
+            }
+        }
+    }
+
+    &.is-compact {
+        width: min(360px, 100%);
+    }
+
+    .overlay-kicker {
+        display: block;
+        color: #ffd166;
+        font-family: Consolas, monospace;
+        font-size: 9.5px;
+        letter-spacing: .2em;
+    }
+
+    h3 {
+        margin: 8px 0 8px;
+        color: #f4fbff;
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: .04em;
+    }
+
+    p {
+        margin: 0 0 14px;
+        color: rgba(214, 236, 247, .76);
+        font-size: 12px;
+        line-height: 1.75;
+    }
+
+    .overlay-error {
+        margin: 10px 0 0;
+        color: #ff9e9e;
+        font-size: 11px;
+    }
+}
+
+// 操作提示行
+.overlay-hints {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 16px;
+
+    span {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 8px;
+        border: 1px solid rgba(184, 226, 242, .12);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, .03);
+        color: rgba(214, 236, 247, .78);
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    kbd {
+        padding: 1px 4px;
+        border: 1px solid rgba(184, 226, 242, .2);
+        border-radius: 4px;
+        background: rgba(255, 255, 255, .05);
+        color: #bff6ea;
+        font-family: Consolas, monospace;
+        font-size: 9px;
+    }
+}
+
+.overlay-hints.is-touch { display: none; }
+
+// 主按钮
+.overlay-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 11px;
+    background: linear-gradient(145deg, #83efd5, #4fe0c4);
+    color: #06201c;
+    font-size: 13px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: transform .16s ease, box-shadow .16s ease, opacity .16s ease;
+
+    svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    &:hover:not(:disabled) {
+        transform: translateY(-1px);
+        box-shadow: 0 10px 24px rgba(79, 224, 196, .28);
+    }
+
+    &:disabled {
+        opacity: .64;
+        cursor: default;
+    }
+}
+
+// 次按钮
+.overlay-ghost {
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid rgba(184, 226, 242, .22);
+    border-radius: 11px;
+    background: rgba(255, 255, 255, .04);
+    color: #dff5ff;
+    font-size: 12.5px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: border-color .16s ease, color .16s ease;
+
+    &:hover {
+        border-color: rgba(79, 224, 196, .5);
+        color: #4fe0c4;
+    }
+}
+
+.overlay-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+// 结算分数
+.result-score-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 8px;
+    margin: 4px 0 12px;
+
+    strong {
+        color: #ffd166;
+        font-family: Consolas, monospace;
+        font-size: 38px;
+        font-weight: 800;
+        line-height: 1;
+    }
+
+    span {
+        color: rgba(214, 236, 247, .72);
+        font-size: 11px;
+    }
+}
+
+// 结算后快捷键提示
+.result-hotkey-hint {
+    flex: 1 0 100%;
+    margin: 2px 0 0;
+    color: rgba(214, 236, 247, .55);
+    font-size: 11px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+// 结算统计网格
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+
+    div {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        padding: 8px 4px;
+        border: 1px solid rgba(184, 226, 242, .1);
+        border-radius: 10px;
+        background: rgba(255, 255, 255, .03);
+
+        span {
+            color: rgba(214, 236, 247, .62);
+            font-size: 9.5px;
+        }
+
+        b {
+            color: #f4fbff;
+            font-family: Consolas, monospace;
+            font-size: 13px;
+        }
+    }
+}
+
+.result-rank {
+    margin: 0 0 6px !important;
+    color: #ffe6a3 !important;
+    font-size: 11.5px !important;
+}
+
+.result-guest-tip {
+    margin: 0 0 10px !important;
+    color: rgba(184, 226, 242, .74) !important;
+    font-size: 10.5px !important;
+}
+
+.result-reason {
+    margin: 0 0 8px !important;
+    color: rgba(255, 209, 102, .82) !important;
+    font-size: 11px !important;
+}
+
+// 移动端右下角像素俯冲按键 与像素雪坡风格统一
+.dive-btn {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    z-index: 3;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    width: 80px;
+    height: 48px;
+    padding: 0;
+    border: 2px solid #9beaf7;
+    border-radius: 9px;
+    background: linear-gradient(180deg, #1f526c 0%, #143a52 100%);
+    color: #eafaff;
+    font-family: inherit;
+    cursor: pointer;
+    touch-action: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    box-shadow: 0 3px 0 #071725, 0 7px 14px rgba(0, 0, 0, .45), inset 0 2px 0 rgba(255, 255, 255, .2), inset 0 -2px 0 rgba(0, 0, 0, .22);
+    transition: transform .1s ease, box-shadow .12s ease, border-color .12s ease, background .12s ease;
+
+    .dive-arrow {
+        display: grid;
+        place-items: center;
+        width: 20px;
+        height: 16px;
+        color: #54d9f2;
+
+        svg {
+            display: block;
+            width: 16px;
+            height: 11px;
+        }
+    }
+
+    > span:not(.dive-arrow) {
+        font-size: 11px;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: .12em;
+        text-indent: .12em;
+    }
+
+    &::after {
+        content: '';
+        display: block;
+        width: 14px;
+        height: 2px;
+        background: rgba(155, 234, 247, .35);
+        box-shadow: 2px 0 0 rgba(155, 234, 247, .35), -2px 0 0 rgba(155, 234, 247, .35);
+    }
+
+    &.is-down,
+    &:active {
+        transform: translateY(3px);
+        border-color: #6ef0c2;
+        background: linear-gradient(180deg, #2a7081 0%, #1a5664 100%);
+        box-shadow: 0 1px 0 #071725, 0 3px 8px rgba(0, 0, 0, .4), inset 0 2px 6px rgba(0, 0, 0, .28);
+
+        .dive-arrow {
+            color: #6ef0c2;
+            transform: translateY(2px);
+        }
+
+        &::after {
+            background: #6ef0c2;
+            box-shadow: 2px 0 0 #6ef0c2, -2px 0 0 #6ef0c2;
+        }
+    }
+}
+
+// 手机窄屏适配
+@media (max-width: 760px) {
+    .snow-stage {
+        min-height: 300px;
+        max-height: 58vh;
+        border-radius: 14px;
+    }
+
+    .snow-hud {
+        top: 8px;
+        left: 8px;
+        right: 118px;
+        gap: 4px;
+
+        .hud-item {
+            padding: 4px 7px;
+            font-size: 9px;
+
+            strong {
+                font-size: 11.5px;
+            }
+        }
+    }
+
+    .snow-top-actions {
+        top: 8px;
+        right: 8px;
+        gap: 5px;
+    }
+
+    .snow-buffs {
+        left: 8px;
+        bottom: 8px;
+        gap: 4px;
+
+        .snow-buff {
+            padding: 3px 7px;
+            font-size: 10px;
+        }
+
+        .snow-buff-bar { width: 36px; height: 5px; }
+    }
+
+    .snow-danger {
+        top: 66px;
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+
+    .snow-icon-btn {
+        width: 30px;
+        height: 30px;
+    }
+
+    .snow-overlay {
+        padding: 10px;
+    }
+
+    .overlay-card {
+        padding: 16px;
+        border-radius: 14px;
+
+        h3 {
+            font-size: 20px;
+        }
+
+        &.is-result-card {
+            padding: 12px 14px;
+
+            .overlay-actions::before {
+                left: -14px;
+                right: -14px;
+            }
+
+            h3 {
+                margin: 4px 0;
+            }
+
+            .result-score-row {
+                margin: 2px 0 8px;
+
+                strong {
+                    font-size: 32px;
+                }
+            }
+
+            .result-grid {
+                gap: 5px;
+                margin-bottom: 8px;
+
+                div {
+                    padding: 5px 3px;
+                }
+            }
+
+            .result-rank,
+            .result-reason,
+            .result-guest-tip {
+                margin-bottom: 5px !important;
+            }
+        }
+    }
+
+    .result-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+// 窄屏或触屏设备使用触屏操作提示 不再显示键鼠键位
+@media (max-width: 760px), (pointer: coarse) {
+    .overlay-hints.is-desktop { display: none; }
+    .overlay-hints.is-touch { display: flex; }
+}

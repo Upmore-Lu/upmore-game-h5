@@ -1,0 +1,145 @@
+{
+    "version_explain_list": [
+        {
+            "version": "1.0.5",
+            "update_time_string": "2027-01-01 15:30:45",
+            "explain_list": [
+                {
+                    "type": "update",
+                    "explain": "更新独立开源版外壳铺满视口与平台嵌入避让",
+                    "specify": "App.scss(main.js): 独立外壳去掉居中卡片外框与外边距并铺满视口 全局滚动条统一为深色细样式 嵌入平台iframe时标记is-embedded为平台右上角悬浮按钮预留工具栏空间"
+                },
+                {
+                    "type": "update",
+                    "explain": "更新独立包接入平台宿主状态与成绩上报兼容",
+                    "specify": "bridge.js(App.vue): 新增report_state上报开始与游玩与结束状态 宿主嵌入时接收当前激活状态变化自动暂停与恢复 开局上报started计入游玩次数 成绩查询与上报透传原始模式保留满屏与自定义模式的行列雷数 沿用原内置成绩表与总榜"
+                }
+            ]
+        },
+        {
+            "version": "1.0.4",
+            "update_time_string": "2026-12-30 02:12:29",
+            "explain_list": [
+                {
+                    "type": "update",
+                    "explain": "更新扫雷满屏模式按尺寸与雷数记录",
+                    "specify": "Minesweeper.js(Minesweeper.vue): 满屏按当前屏幕生成行列与雷数后使用full:行x列:雷数作为模式key 满屏按钮对具体尺寸模式保持选中 预览与开局与本地最佳均按该模式key记录 满屏预设缓存改为响应式数据使难度弹窗选中项与当前尺寸一致"
+                },
+                {
+                    "type": "update",
+                    "explain": "更新扫雷总榜按玩家与难度各占一行",
+                    "specify": "Detail.js(zh_cn.js/en.js/ja.js/使用说明.md/开发说明.md): 榜单行解析full:行x列:雷数显示满屏与列乘行与雷数并兼容旧full记录 总榜说明改为每人每个难度各保留一条最短通关用时 同一玩家不同难度与满屏尺寸各占一行 使用说明与开发说明同步该口径"
+                },
+                {
+                    "type": "update",
+                    "explain": "更新扫雷设置抽屉展开暂停与触屏提示",
+                    "specify": "Minesweeper.js(Minesweeper.vue/Minesweeper.scss): 监听全站设置抽屉展开关闭事件 抽屉展开时暂停计时并屏蔽棋盘与滚动条操作 展开时清理指针与长按状态 触屏设备切换点按与长按提示并隐藏桌面键鼠提示 结算难度尺寸取当前对局预设"
+                },
+                {
+                    "type": "fix",
+                    "explain": "修复扫雷多指触摸与结算弹窗竞态与失败会话残留",
+                    "specify": "Minesweeper.js(Minesweeper.vue): 触摸多指只认首个指针并忽略其它指针事件 打开与切换难度与重开前取消延迟结算定时器 防止600毫秒后的结算弹窗覆盖难度弹窗 失败立即停止心跳并清空会话 心跳在后台或标签失活时继续保活"
+                },
+                {
+                    "type": "fix",
+                    "explain": "修复手机切后台返回后偶发无声",
+                    "specify": "UpmoreGameSoundUtil.js(Minesweeper.js): 切后台或恢复超时后标记待重建 返回后首次真实手势重建音频上下文并同步恢复 单次恢复等待上限600毫秒 手势恢复间隔180毫秒 statechange切回running时补播暂存音效"
+                }
+            ]
+        },
+        {
+            "version": "1.0.3",
+            "update_time_string": "2026-12-29 17:52:46",
+            "explain_list": [
+                {
+                    "type": "update",
+                    "explain": "更新扫雷字体风格设置与经典现代切换",
+                    "specify": "Minesweeper.vue(Minesweeper.js/Minesweeper.scss/UpGamePreview.js/使用说明.md): 棋盘数字支持现代字体与经典像素点阵两种风格 由全站娱乐设置扫雷字体风格控制并即时重绘数字 扫雷卡片预览同步经典数字与雷旗点阵与LED计数"
+                },
+                {
+                    "type": "update",
+                    "explain": "更新扫雷设置入口与独立动效控制",
+                    "specify": "Minesweeper.vue(Minesweeper.js): 游戏内新增设置按钮打开全站设置抽屉并直达扫雷设置页 弹窗过渡与背景模糊改由游戏独立设置控制 游玩状态通知全站背景光轨暂停恢复"
+                }
+            ]
+        },
+        {
+            "version": "1.0.2",
+            "update_time_string": "2026-12-29 14:33:16",
+            "explain_list": [
+                {
+                    "type": "fix",
+                    "explain": "修复手机切后台回来游戏无声",
+                    "specify": "UpmoreGameSoundUtil.js(Minesweeper.js): 音频上下文兼容suspended与interrupted与closed状态恢复与重建 恢复完成前暂存音效并在running后补播 新增visibilitychange与pageshow与focus与pointerdown与keydown与touchend恢复监听"
+                },
+                {
+                    "type": "fix",
+                    "explain": "修复手机长按已插旗格子不能取消旗",
+                    "specify": "Minesweeper.js: 触屏pointerdown不再跳过已插旗格子 已插旗格子进入长按计时并在长按后取消旗 轻点已插旗格子仍不翻开且不显示按下态 长按定时器只在格子未翻开时触发"
+                },
+                {
+                    "type": "update",
+                    "explain": "更新难度预设并新增自定义难度",
+                    "specify": "Minesweeper.js(Minesweeper.vue/Minesweeper.scss/zh_cn.js/en.js/ja.js): 预设精简为基础与中级与专家与满屏并新增自定义宽高雷数输入与校验 满屏按屏幕可用区域计算棋盘 宽高支持5至60且雷数不超过格子数减9 大棋盘自动缩小格子 三语文案同步"
+                },
+                {
+                    "type": "update",
+                    "explain": "更新总榜为单一总榜与说明文档",
+                    "specify": "Detail.js(使用说明.md/开发说明.md/基础信息.md): 总榜改为不分难度每玩家保留最短通关用时 榜单行展示对应难度 说明与开发说明同步新预设自定义难度与单榜口径"
+                },
+                {
+                    "type": "update",
+                    "explain": "更新游戏卡片预览与扫雷及2048图标",
+                    "specify": "UpGamePreview.js(UpGamePreview.scss/UpMineIcon.vue/UpMerge2048Icon.vue/up-game-card.scss): 预览区改为320/142等比自适应并满幅展示 扫雷预览改为满幅灰白面板 2048预览改为10×4满幅数字方块棋盘 雪坡预览保持满幅 扫雷图标改为16×16像素雷旗 2048图标改为满幅金色2048方块并放大字样"
+                }
+            ]
+        },
+        {
+            "version": "1.0.1",
+            "update_time_string": "2026-12-29 12:10:59",
+            "explain_list": [
+                {
+                    "type": "update",
+                    "explain": "更新数字与雷旗图标为经典像素点阵",
+                    "specify": "Minesweeper.js(Minesweeper.scss): 数字1到8改用7×8经典点阵字体与经典配色 地雷旗帜与错误旗改用16×16像素点阵 笑脸底色改为纯黄并启用像素渲染"
+                },
+                {
+                    "type": "add",
+                    "explain": "新增音效与音效开关按钮",
+                    "specify": "Minesweeper.vue(Minesweeper.js/Minesweeper.scss/UpmoreGameSoundUtil.js): 工具栏新增音效开关按钮并共用静音偏好 翻开插旗踩雷胜利播放合成音效 触屏与指针手势内恢复音频上下文"
+                }
+            ]
+        },
+        {
+            "version": "1.0.0",
+            "update_time_string": "2026-12-29 02:23:53",
+            "explain_list": [
+                {
+                    "type": "add",
+                    "explain": "新增经典扫雷六档难度玩法",
+                    "specify": "Minesweeper.js: 初级9×9至炼狱40×40共六档难度 首点安全布雷与连锁翻开与插旗与数字快开"
+                },
+                {
+                    "type": "add",
+                    "explain": "新增经典灰白面板与LED计数与笑脸重开",
+                    "specify": "Minesweeper.vue: 经典Windows扫雷面板风格 翻开与插旗模式切换 按键与触屏长按插旗"
+                },
+                {
+                    "type": "add",
+                    "explain": "新增扫雷分难度独立总榜与会话提交",
+                    "specify": "EntertainmentGamePlayServiceImpl.java: 按mode区分对局与会话 用时越短排名越靠前 每难度保留最短用时"
+                },
+                {
+                    "type": "add",
+                    "explain": "新增扫雷玩法说明与开发说明与版本日志",
+                    "specify": "使用说明.md: 六档难度规则与操作方式与总榜口径 开发说明.md: 外部开发者教程口径与原理解析"
+                },
+                {
+                    "type": "add",
+                    "explain": "新增扫雷专属图标与纯游戏本体卡片预览",
+                    "specify": "UpMineIcon.vue(UpGamePreview.vue/up-game-card.vue): 扫雷图标采用经典灰白块与深色地雷 游戏卡片预览移除本机最佳与模式角标只展示纯游戏本体"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,26 @@
+{
+    "schemaVersion": 1,
+    "gameKey": "snake",
+    "name": "贪吃蛇",
+    "version": "1.0.1",
+    "entry": "index.html",
+    "description": "经典贪吃蛇：28×28 固定棋盘，悠闲、经典、极速三档速度与霓虹深空、薄荷晨光、像素街机、极简纸感四种视觉风格。",
+    "category": "arcade",
+    "tags": ["贪吃蛇", "街机", "经典"],
+    "icon": "assets/icon.png",
+    "previews": {
+        "card": "assets/preview-card.png",
+        "detail": "assets/preview-detail.png",
+        "mobile": "assets/preview-mobile.png",
+        "screenshots": []
+    },
+    "leaderboards": [
+        { "key": "easy", "title": "悠闲", "sort": "desc" },
+        { "key": "classic", "title": "经典", "sort": "desc" },
+        { "key": "extreme", "title": "极速", "sort": "desc" }
+    ],
+    "docs": {
+        "usage": "使用说明.md",
+        "development": "开发说明.md"
+    }
+}

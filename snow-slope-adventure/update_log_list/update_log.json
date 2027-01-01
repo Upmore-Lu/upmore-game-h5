@@ -1,0 +1,264 @@
+{
+    "version_explain_list": [
+        {
+            "version": "1.0.9",
+            "update_time_string": "2027-01-01 15:30:45",
+            "explain_list": [
+                {
+                    "type": "update",
+                    "explain": "更新独立开源版全屏铺满与移除游戏内全屏按钮",
+                    "specify": "App.scss(main.js/SnowSlopeAdventure.vue/docs/usage.md/README.md): 独立外壳与雪坡舞台铺满宿主舞台不再居中留边与卡片外框 全屏由平台详情页按钮统一提供并移除游戏内全屏按钮 全局滚动条统一为深色细样式 嵌入平台iframe时标记is-embedded使右上角游戏按钮下移避让平台悬浮按钮"
+                },
+                {
+                    "type": "update",
+                    "explain": "更新独立包接入平台宿主状态与成绩上报兼容",
+                    "specify": "bridge.js(App.vue): 新增report_state上报开始与游玩与结束状态 宿主嵌入时接收当前激活状态变化自动暂停与恢复 开局上报started计入游玩次数 成绩上报透传距离与金币与后空翻数由服务端重算分数 沿用原内置成绩表与总榜"
+                }
+            ]
+        },
+        {
+            "version": "1.0.8",
+            "update_time_string": "2026-12-30 22:41:10",
+            "explain_list": [
+                {
+                    "type": "fix",
+                    "explain": "修复雪坡触摸按钮无响应",
+                    "specify": "SnowSlopeAdventure.js(使用说明.md/开发说明.md): on_stage_touchstart检测事件目标位于.dive-btn与.snow-icon-btn与.overlay-card内时直接返回 不阻止默认触摸行为"
+                },
+                {
+                    "type": "fix",
+                    "explain": "修复雪坡陡上坡树木无法越过",
+                    "specify": "SnowSlopeAdventure.js(使用说明.md/开发说明.md): 新增predict_speed_at按滑行速度曲线预测到达障碍处地面速度 新增can_clear_obstacle_at遍历起跳点模拟抛物线并用分层碰撞盒判定 生成树前按预测速度加俯冲余量校验 无法越过时改为生成岩石"
+                },
+                {
+                    "type": "fix",
+                    "explain": "修复雪坡树木碰撞范围与绘制轮廓不一致",
+                    "specify": "SnowSlopeAdventure.js(使用说明.md/开发说明.md): update_obstacle_hitbox改为hit_boxes分层盒 树三层half_w为4b与3b与2b height为11b与4b与4b base为0与11b与15b 岩石单层half_w为6b height为8b 新增obstacle_hits_player逐层按坡度旋转检测"
+                }
+            ]
+        },
+        {
+            "version": "1.0.7",
+            "update_time_string": "2026-12-30 17:43:31",
+            "explain_list": [
+                {
+                    "type": "update",
+                    "explain": "更新雪坡后空翻起翻节奏与回正方式",
+                    "specify": "SnowSlopeAdventure.js(使用说明.md/开发说明.md): 起翻按住阈值0.06秒调整为0.18秒 后空翻角速度15.0调整为11.5 松开后回正改为4.8弧度每秒匀速回到起跳前角度 使用最短角差取整 转满整圈后不再反向再翻一圈"
+                },
+                {
+                    "type": "update",
+                    "explain": "更新雪坡落地姿态判定与落地过渡",
+                    "specify": "SnowSlopeAdventure.js(使用说明.md/开发说明.md): 落地允许姿态偏差统一为60度 移除回正状态免检与落地瞬间强制回正 按真实姿态差判定站稳 落地后由地面与板面分支平滑过渡到坡面角度"
+                },
+                {
+                    "type": "fix",
+                    "explain": "修复雪坡倾斜落地与摔倒穿过雪地",
+                    "specify": "SnowSlopeAdventure.js(使用说明.md/开发说明.md): 新增22个雪板与人物轮廓支撑点与player_support_depth按坡面法线抬升角色 地面与板面滑行时雪板最低点贴合坡面 空中接近雪面时按轮廓下探深度抬升 摔倒翻滚限制在雪面之上碰到雪地衰减弹起 角色始终按当前旋转角度绘制"
+                },
+                {
+                    "type": "fix",
+                    "explain": "修复雪坡跳板起跳与跳板金币漏吃",
+                    "specify": "SnowSlopeAdventure.js(使用说明.md/开发说明.md): 踩在跳板滑行时按下跳跃不再提前离板仅记录后空翻意图 到板头腾空保留按住后空翻输入 跳板抛物线金币拾取判定放宽为横向28U纵向44U 移除跳板金色上扬箭头与虚线轨迹"
+                },
+                {
+                    "type": "fix",
+                    "explain": "修复雪坡雪花绘制穿过雪地",
+                    "specify": "SnowSlopeAdventure.js: 雪花绘制移到远山之后与雪坡绘制之前 落入雪面区域的雪花被雪坡遮挡"
+                },
+                {
+                    "type": "update",
+                    "explain": "更新雪坡渲染性能优化",
+                    "specify": "SnowSlopeAdventure.js(开发说明.md): 树木与岩石与雪球怪与冰鸟与雪狼与磁铁与护盾改为离屏像素精灵预渲染 静态星星烘焙进夜空底图 雪花按颜色与深度分桶绘制 预生成8档透明度颜色替代逐帧拼接 障碍碰撞盒与跳板几何与金币道具怪物地面高度在生成与尺寸变化时缓存 磁铁同时飞行金币上限降为8枚与拖尾2槽位与采样间隔0.06秒与金币音效间隔0.1秒 地形改底层整填加两层窄条带 远山只填充到地形下界 滚出屏幕对象改原地压缩 金币与角色绘制减少画布状态切换 HUD直接更新文本节点引用"
+                }
+            ]
+        },
+        {
+            "version": "1.0.6",
+            "update_time_string": "2026-12-30 10:13:11",
+            "explain_list": [
+                {
+                    "type": "fix",
+                    "explain": "修复雪坡斜坡障碍与雪狼碰撞未随坡度旋转",
+                    "specify": "SnowSlopeAdventure.js(使用说明.md/开发说明.md): 新增obstacle_hitbox按绘制尺寸与坡度生成树与石头局部碰撞盒 新增rotated_rect_hits_box分离轴检测 树碰撞盒半宽4b高19b 石头半宽6b高8b 雪狼碰撞按所在坡度旋转检测"
+                },
+                {
+                    "type": "fix",
+                    "explain": "修复雪坡磁铁批量收金时画面卡顿",
+                    "specify": "SnowSlopeAdventure.js(使用说明.md/开发说明.md): 磁铁同时飞行金币上限16枚 拖尾改为4槽位固定对象池每55ms采样 到达金币按帧累计由flush_magnet_coin_feedback合并飘字与粒子 金币音效播放间隔不小于55ms 飘字上限12个 批量收取后HUD按原100ms刷新频率 磁铁角色光环多段弧线合并为单次描边"
+                }
+            ]
+        },
+        {
+            "version": "1.0.5",
+            "update_time_string": "2026-12-30 09:19:54",
+            "explain_list": [
+                {
+                    "type": "update",
+                    "explain": "更新雪坡磁铁持续时间与分阶段生成",
+                    "specify": "SnowSlopeAdventure.js(使用说明.md/开发说明.md): 磁铁持续时间6秒调整为12秒 HUD进度条按新时长适配 前120米只出障碍与跳台 120米起逐步加入滚动雪球怪 300米起逐步加入冰原雪狼 520米起逐步加入低空冰鸟 各怪物概率由解锁时约满概率一半随距离线性升高 520米前道具只出磁铁 520米后磁铁与护盾各半随机"
+                },
+                {
+                    "type": "update",
+                    "explain": "更新雪坡后空翻触发与计分节奏",
+                    "specify": "SnowSlopeAdventure.js(使用说明.md/开发说明.md): 后空翻起翻按住阈值0.1秒调整为0.06秒 翻转角速度13.2调整为15.0 每转满约324度即计入一次后空翻加分 落地站稳判定保持不变"
+                },
+                {
+                    "type": "fix",
+                    "explain": "修复雪坡冰鸟显示体积与实际碰撞不符",
+                    "specify": "SnowSlopeAdventure.js(使用说明.md/开发说明.md): draw_bird缩小并收敛到横向±21U与地面以上42~74U 实际碰撞区间为横向±22U与地面以上42~74U 冰鸟碰撞高度改用自身位置地形高度 起伏幅度降到0.8U 移除超出碰撞范围的速度线"
+                },
+                {
+                    "type": "fix",
+                    "explain": "修复雪坡场景物体未随地形坡度倾斜",
+                    "specify": "SnowSlopeAdventure.js(使用说明.md/开发说明.md): draw_tree与draw_rock按所在位置地形倾角绕底部旋转 draw_bird与draw_wolf按所在位置地形倾角旋转 冰鸟地面投影同步按坡面倾斜"
+                },
+                {
+                    "type": "fix",
+                    "explain": "修复雪坡跳板落地区可能生成障碍",
+                    "specify": "SnowSlopeAdventure.js(使用说明.md/开发说明.md): reset_game新增clear_hazard_until_x spawn_ramp把板头后max(1300U与预计基础速度的3.2倍)记为安全落地区 ensure_spawns后续障碍与怪物波次起点跳过该区"
+                }
+            ]
+        },
+        {
+            "version": "1.0.4",
+            "update_time_string": "2026-12-30 02:12:29",
+            "explain_list": [
+                {
+                    "type": "update",
+                    "explain": "更新雪坡地形为大起伏连续坡度",
+                    "specify": "SnowSlopeAdventure.js: 地形改为连续大起伏坡度 地形振幅110U 以多个谐波组合控制最大坡度约0.56 远山与雪坡保持平滑曲线绘制 移除小坡自动起跳与冰面与裂缝与冰拱与缓速障碍"
+                },
+                {
+                    "type": "update",
+                    "explain": "更新雪坡木质跳板与顺势飞出机制",
+                    "specify": "SnowSlopeAdventure.js(SnowSlopeAdventure.scss): 跳板改为贴合地形的木质冰跳板并绘制上扬轨迹 从板面滑上或空中落板后沿板面滑行至板头自动腾空 落板要求下落且上帧位于板面上方 腾空与落地姿态按板面倾角与坡度对齐 跳板5枚金币按真实抛物线排布 在跳板上不再触发地面起跳"
+                },
+                {
+                    "type": "update",
+                    "explain": "更新雪坡道具与怪物机制",
+                    "specify": "SnowSlopeAdventure.js(SnowSlopeAdventure.vue/SnowSlopeAdventure.scss): 护盾与磁铁持续6秒并改为进度条显示 道具生成避让已存在道具 首个道具位置延后并调整生成间隔为8000至12000U 冰原雪狼替换雪怪投球 冰鸟沿低空路线迎面飞行 滚动雪球怪保持拦截判定"
+                },
+                {
+                    "type": "update",
+                    "explain": "更新雪坡操作与结算体验",
+                    "specify": "SnowSlopeAdventure.js(SnowSlopeAdventure.vue/SnowSlopeAdventure.scss/zh_cn.js/en.js/ja.js): 多指触控与键盘起跳俯冲分离并防止重复触发 开始界面支持回车开始 失焦与设置抽屉展开时暂停并清理输入 全屏不支持原生接口时改为页面内固定全屏 设置打开自动暂停 窗口尺寸变化时骑板位置按板面对齐且绘制使用板面倾角 危险提示条按HUD高度定位 结算展示六种死因并立即刷新本地最佳 窄屏与触屏切换操作提示并隐藏桌面键鼠提示"
+                },
+                {
+                    "type": "fix",
+                    "explain": "修复雪坡运行时掉帧",
+                    "specify": "SnowSlopeAdventure.js(Home.js): HUD分数与距离与金币与后空翻与最佳改为直接更新文本节点nodeValue 护盾与磁铁进度条改用transform缩放 HUD普通刷新限制为每100毫秒一次 首页页面观察器忽略三款游戏子树变更 修复后帧率恢复至约58帧且无长任务"
+                },
+                {
+                    "type": "fix",
+                    "explain": "修复手机切后台返回后偶发无声",
+                    "specify": "UpmoreGameSoundUtil.js(SnowSlopeAdventure.js): 切后台或恢复超时后标记待重建 返回后首次真实手势重建音频上下文并同步恢复 单次恢复等待上限600毫秒 手势恢复间隔180毫秒 statechange切回running时补播暂存音效"
+                }
+            ]
+        },
+        {
+            "version": "1.0.3",
+            "update_time_string": "2026-12-29 17:52:46",
+            "explain_list": [
+                {
+                    "type": "update",
+                    "explain": "更新雪坡按住起跳与空中翻滚操作",
+                    "specify": "SnowSlopeAdventure.js: 地面按下先起跳 持续按住超过0.1秒进入空中翻滚 松开立即停止翻滚并在空中回正落地 翻滚按实际旋转周数结算 起跳初速由610降为520 重力由1350调整为1400"
+                },
+                {
+                    "type": "update",
+                    "explain": "更新雪坡地形平滑轮廓与渲染性能",
+                    "specify": "SnowSlopeAdventure.js: 地面与远山轮廓改为锚定世界坐标的平滑曲线绘制并复用采样缓存 得分与距离HUD刷新限制为约每秒10次 金币与后空翻与危险提示变化立即刷新 重开对局重置HUD刷新基准"
+                },
+                {
+                    "type": "update",
+                    "explain": "更新雪坡设置入口与独立动效控制",
+                    "specify": "SnowSlopeAdventure.vue(SnowSlopeAdventure.js/使用说明.md/开发说明.md): 游戏内新增设置按钮打开全站设置抽屉并直达雪坡设置页 落雪粒子与得分飘字改由游戏独立设置子项控制 游玩状态通知全站背景光轨暂停恢复 说明与开发说明同步新操作口径"
+                }
+            ]
+        },
+        {
+            "version": "1.0.2",
+            "update_time_string": "2026-12-29 14:33:16",
+            "explain_list": [
+                {
+                    "type": "fix",
+                    "explain": "修复手机切后台回来游戏无声",
+                    "specify": "UpmoreGameSoundUtil.js(SnowSlopeAdventure.js): 音频上下文兼容suspended与interrupted与closed状态恢复与重建 恢复完成前暂存音效并在running后补播 新增visibilitychange与pageshow与focus与pointerdown与keydown与touchend恢复监听 雪坡改用共享音效工具统一行为"
+                },
+                {
+                    "type": "update",
+                    "explain": "更新雪坡像素风画面与渲染性能",
+                    "specify": "SnowSlopeAdventure.js(SnowSlopeAdventure.scss): Canvas场景改为像素平涂风格 像素滑雪小人与松树与岩石与月亮与星星与金币与雪崩墙与方形粒子 仅active且playing时运行requestAnimationFrame 开始暂停结算只绘静态帧 背景夜空与月亮预渲染离屏缓存 移除HUD与遮罩backdrop-filter Canvas启用alpha:false DPR按画布面积自适应1.5与1.35与1.25"
+                },
+                {
+                    "type": "fix",
+                    "explain": "修复手机结算看不到重玩按钮",
+                    "specify": "SnowSlopeAdventure.vue(SnowSlopeAdventure.scss): 结算卡片拆为可滚动内容区与固定底部操作区 手机端压缩卡片内边距与统计间距 非游玩态舞台touch-action改为pan-y 遮罩与卡片恢复纵向滚动"
+                },
+                {
+                    "type": "update",
+                    "explain": "更新雪坡俯冲按键与危险提示与起跳高度",
+                    "specify": "SnowSlopeAdventure.js(SnowSlopeAdventure.vue/SnowSlopeAdventure.scss/使用说明.md/开发说明.md): 俯冲按键改为80×48像素按键样式 危险提示移出右上角并在顶部居中放大展示 起跳初速由-685*sqrt(U)-坡度修正改为-610*sqrt(U) 说明与开发说明同步像素风与新操作口径"
+                }
+            ]
+        },
+        {
+            "version": "1.0.1",
+            "update_time_string": "2026-12-29 12:10:59",
+            "explain_list": [
+                {
+                    "type": "fix",
+                    "explain": "修复雪坡大冒险手机俯冲与后空翻失效",
+                    "specify": "SnowSlopeAdventure.js(SnowSlopeAdventure.vue/SnowSlopeAdventure.scss): 俯冲按钮改用指针捕获与全局松开释放并加大到86×48 后空翻开始后自动完成整周不再因松手中断 地面俯冲速度倍率改为1.5并压低碰撞盒与绘制姿态 空中俯冲重力改为2350 翻转角速度改为13.2 落地容差放宽到1.15"
+                },
+                {
+                    "type": "update",
+                    "explain": "更新触屏音效解锁与共享静音设置",
+                    "specify": "SnowSlopeAdventure.js(UpmoreGameSoundUtil.js/SnowSlopeAdventure.vue): 采用共享音效工具与统一静音偏好 触屏点击与按键手势内恢复音频上下文 提高音效音量并新增俯冲音效"
+                }
+            ]
+        },
+        {
+            "version": "1.0.0",
+            "update_time_string": "2026-12-28 23:00:00",
+            "explain_list": [
+                {
+                    "type": "add",
+                    "explain": "新增雪坡大冒险网页滑雪跑酷游戏",
+                    "specify": "SnowSlopeAdventure.vue: Canvas 2D 场景绘制与自动滑行玩法循环"
+                },
+                {
+                    "type": "add",
+                    "explain": "新增跳跃后空翻俯冲与金币雪崩玩法",
+                    "specify": "SnowSlopeAdventure.js: 跳跃与空中整周翻转加分与俯冲加速与雪崩追击与落地判定"
+                },
+                {
+                    "type": "add",
+                    "explain": "新增键盘与触屏操作与音效字幕与全屏按钮",
+                    "specify": "SnowSlopeAdventure.vue: 键盘按键与手机触控按钮与WebAudio音效与F11自适应"
+                },
+                {
+                    "type": "add",
+                    "explain": "新增对局会话与心跳与服务端重算成绩与总榜",
+                    "specify": "EntertainmentGamePlayServiceImpl.java: 会话令牌与限流与速率校验与最高分保存"
+                },
+                {
+                    "type": "add",
+                    "explain": "新增游客身份与登录合并游客成绩",
+                    "specify": "EntertainmentGameController.java: 游客凭证与合并较高分并移除游客榜条目"
+                },
+                {
+                    "type": "add",
+                    "explain": "新增游戏详情玩法说明与开发说明与版本日志",
+                    "specify": "使用说明.md: 玩法说明与开发说明与版本日志页签内容"
+                },
+                {
+                    "type": "add",
+                    "explain": "新增雪坡大冒险专属图标与纯游戏本体卡片预览",
+                    "specify": "UpSnowSlopeIcon.vue(UpGamePreview.vue/up-game-card.vue): 雪坡图标采用冰雪色调 游戏卡片预览移除本机最佳与模式角标只展示纯游戏本体 游戏卡片预览采用像素风雪坡场景且底部统计与版本悬浮样式与工具文档卡一致"
+                }
+            ]
+        }
+    ]
+}
