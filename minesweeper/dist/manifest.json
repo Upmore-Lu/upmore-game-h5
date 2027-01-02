@@ -2,7 +2,7 @@
     "schemaVersion": 1,
     "gameKey": "minesweeper",
     "name": "扫雷",
-    "version": "1.0.5",
+    "version": "1.0.6",
     "entry": "index.html",
     "description": "经典扫雷：支持基础、中级、专家、满屏与自定义棋盘，插旗标记与分难度榜单，用时越短排名越高。",
     "category": "puzzle",

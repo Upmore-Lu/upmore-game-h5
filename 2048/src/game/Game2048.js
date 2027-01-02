@@ -2,12 +2,12 @@
  * @TypeName Game2048
  * @Filename Game2048.js
  * @Description 2048独立游戏逻辑(多档棋盘尺寸/滑动合并/原地生长与合并柔光动画/游戏独立设置/公共成绩接口适配)
- * @Version 1.0.5
+ * @Version 1.0.6
  * @Author UPMORE.Lu
  * @Company Upmore
  * @Domain www.upmore.cn
  * @CreateTime 2026-12-29 23:00:00
- * @UpdateTime 2027-01-01 00:30:00
+ * @UpdateTime 2027-01-02 02:54:01
  */
 import { get_mode_local_best, set_mode_local_best } from '../platform/storage.js'; // 分模式本地最佳成绩
 import { gameBridge } from '../platform/bridge.js'; // 公共成绩接口与本地模拟榜单适配
@@ -752,7 +752,7 @@ export default {
         },
         on_touchend(e) {
             if( !this.active || this.settings_open || !this.touch_start || !e.changedTouches || !e.changedTouches.length ) return;
-            // 只处理起始触点的抬起 忽略多指操作中其它手指的结束事件
+            // 只处理起始触点的抬起 忽略多指操作中其他手指的结束事件
             let touch = null;
             for( let i = 0; i < e.changedTouches.length; i ++ ) {
                 if( e.changedTouches[i].identifier === this.touch_start.id ) { touch = e.changedTouches[i]; break; }

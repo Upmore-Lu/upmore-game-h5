@@ -2,7 +2,7 @@
     "schemaVersion": 1,
     "gameKey": "snake",
     "name": "贪吃蛇",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "entry": "index.html",
     "description": "经典贪吃蛇：28×28 固定棋盘，悠闲、经典、极速三档速度与霓虹深空、薄荷晨光、像素街机、极简纸感四种视觉风格。",
     "category": "arcade",

@@ -1,6 +1,22 @@
 {
     "version_explain_list": [
         {
+            "version": "1.0.6",
+            "update_time_string": "2027-01-02 02:54:01",
+            "explain_list": [
+                {
+                    "type": "update",
+                    "explain": "更新游戏加载提示省略号统一为全角",
+                    "specify": "index.js: starting与submitting三语提示省略号统一替换为全角省略号"
+                },
+                {
+                    "type": "update",
+                    "explain": "更新源码注释与说明文档用词统一",
+                    "specify": "Game2048.js(开发说明.md): 帐号统一改为账号 其它统一改为其他"
+                }
+            ]
+        },
+        {
             "version": "1.0.5",
             "update_time_string": "2027-01-01 15:30:45",
             "explain_list": [

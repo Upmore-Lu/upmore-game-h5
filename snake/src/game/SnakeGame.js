@@ -2,12 +2,12 @@
  * @TypeName SnakeGame
  * @Filename SnakeGame.js
  * @Description 贪吃蛇游戏逻辑(28×28固定棋盘/四种视觉风格/滑动与键盘操作/对局会话心跳/成绩提交)
- * @Version 1.0.1
+ * @Version 1.0.2
  * @Author UPMORE.Lu
  * @Company Upmore
  * @Domain www.upmore.cn
  * @CreateTime 2026-12-31 02:30:00
- * @UpdateTime 2027-01-01 12:00:00
+ * @UpdateTime 2027-01-02 02:54:01
  */
 import { gameBridge } from '../platform/bridge.js'; // 公共成绩接口与本地模拟榜单适配
 import { get_guest_credentials, save_guest_credentials, get_local_best, set_local_best, mark_guest_has_score } from '../platform/storage.js'; // 本地最佳成绩存储
@@ -29,7 +29,7 @@ const SPEED_MODES = {
 };
 const MODE_KEYS = ['easy', 'classic', 'extreme'];
 
-// 四种游戏内视觉风格配置 仅影响棋盘区域 不影响页面其它区域
+// 四种游戏内视觉风格配置 仅影响棋盘区域 不影响页面其他区域
 const STYLE_CONFIGS = {
     neon: {
         id: 'neon',

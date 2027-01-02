@@ -2,12 +2,12 @@
  * @TypeName Minesweeper
  * @Filename Minesweeper.js
  * @Description 扫雷游戏逻辑(多档难度/经典交互/局部更新/对局会话心跳/成绩提交)
- * @Version 1.0.5
+ * @Version 1.0.6
  * @Author UPMORE.Lu
  * @Company Upmore
  * @Domain www.upmore.cn
  * @CreateTime 2026-12-29 23:00:00
- * @UpdateTime 2027-01-01 12:00:00
+ * @UpdateTime 2027-01-02 02:54:01
  */
 import { gameBridge } from '../platform/bridge.js'; // 公共成绩接口与本地模拟榜单适配
 import { get_guest_credentials, save_guest_credentials, get_mode_local_best, set_mode_local_best, mark_guest_has_score } from '../platform/storage.js'; // 分模式本地最佳成绩存储

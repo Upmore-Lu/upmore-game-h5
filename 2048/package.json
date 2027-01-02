@@ -1,6 +1,6 @@
 {
     "name": "upmore-game-2048",
-    "version": "1.0.5",
+    "version": "1.0.6",
     "private": true,
     "type": "module",
     "description": "Open-source standalone 2048 game built for the UPMORE game integration contract.",

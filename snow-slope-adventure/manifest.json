@@ -2,7 +2,7 @@
     "schemaVersion": 1,
     "gameKey": "snow_slope_adventure",
     "name": "雪坡大冒险",
-    "version": "1.0.9",
+    "version": "1.1.0",
     "entry": "index.html",
     "description": "雪坡跑酷冒险：跳跃后空翻俯冲躲避雪崩与怪物，收集金币与护盾磁铁道具，挑战更远滑行距离与更高分数。",
     "category": "action",

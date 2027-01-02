@@ -2,12 +2,12 @@
  * @TypeName SnowSlopeAdventure
  * @Filename SnowSlopeAdventure.js
  * @Description 雪坡大冒险游戏逻辑(Canvas 2D 场景/跳跃后空翻俯冲/雪崩追击/对局会话心跳提交/全屏适配)
- * @Version 1.0.9
+ * @Version 1.1.0
  * @Author UPMORE.Lu
  * @Company Upmore
  * @Domain www.upmore.cn
  * @CreateTime 2026-12-28 23:20:00
- * @UpdateTime 2027-01-01 12:00:00
+ * @UpdateTime 2027-01-02 02:54:01
  */
 import { gameBridge } from '../platform/bridge.js'; // 公共成绩接口与本地模拟榜单适配
 import { get_guest_credentials, save_guest_credentials, get_local_best, set_local_best, mark_guest_has_score } from '../platform/storage.js'; // 本地最佳成绩存储

@@ -2,7 +2,7 @@
     "schemaVersion": 1,
     "gameKey": "game_2048",
     "name": "2048",
-    "version": "1.0.5",
+    "version": "1.0.6",
     "entry": "index.html",
     "description": "经典数字合并游戏：滑动方块，相同数字合并，挑战更高方块与分数。",
     "category": "puzzle",

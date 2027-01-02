@@ -1,6 +1,27 @@
 {
     "version_explain_list": [
         {
+            "version": "1.0.2",
+            "update_time_string": "2027-01-02 02:54:01",
+            "explain_list": [
+                {
+                    "type": "fix",
+                    "explain": "修复基础信息金色果实倍率描述错误",
+                    "specify": "基础信息.md: 金色果实高分描述由翻倍改为三倍高分 与实际单次得分10分与30分规则一致"
+                },
+                {
+                    "type": "update",
+                    "explain": "更新游戏加载提示省略号统一为全角",
+                    "specify": "zh_cn.json(en.json/ja.json): starting与submitting提示省略号统一替换为全角省略号"
+                },
+                {
+                    "type": "update",
+                    "explain": "更新源码注释与说明文档用词统一",
+                    "specify": "SnakeGame.js(开发说明.md): 帐号统一改为账号 其它统一改为其他"
+                }
+            ]
+        },
+        {
             "version": "1.0.1",
             "update_time_string": "2027-01-01 15:34:33",
             "explain_list": [

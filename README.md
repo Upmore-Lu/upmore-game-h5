@@ -50,7 +50,7 @@ upmore-games-h5/
 - GitHub：`https://github.com/Upmore-Lu/upmore-games-h5/tree/main/2048`
 - Gitee：`https://gitee.com/upmore_lu_admin/upmore-game-h5/tree/main/2048`
 
-其它游戏把末尾目录名替换为对应短名即可，两个平台统一使用 `main` 分支。
+其他游戏把末尾目录名替换为对应短名即可，两个平台统一使用 `main` 分支。
 
 ## 许可
 
